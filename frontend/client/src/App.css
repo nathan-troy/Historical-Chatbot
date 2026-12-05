@@ -800,6 +800,140 @@ body.dark-mode .court-banner-ornament {
   color: #f5d77f;
 }
 
+/* Royal Treasury Shop */
+.treasury-toggle-btn {
+  margin-left: 8px;
+  padding: 2px 8px;
+  background-color: #162647;
+  color: #f5d77f;
+  border: 1px solid #c59b27;
+  font-variant: small-caps;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.treasury-toggle-btn:hover {
+  background-color: #233b6b;
+}
+
+.treasury-panel {
+  padding: 12px clamp(14px, 6vw, 12%);
+  background-color: #fcf7ea;
+  border-bottom: 2px solid #b59e7a;
+  color: #26190d;
+}
+
+body.dark-mode .treasury-panel {
+  background-color: #121929;
+  color: #f5ebd6;
+  border-color: #3a4664;
+}
+
+.treasury-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.treasury-header h3 {
+  margin: 0;
+  font-variant: small-caps;
+  font-size: 1.05rem;
+  color: #162647;
+}
+
+body.dark-mode .treasury-header h3 {
+  color: #f5d77f;
+}
+
+.treasury-header button,
+.treasury-item button {
+  padding: 5px 10px;
+  background-color: #162647;
+  color: #f5d77f;
+  border: 1px solid #c59b27;
+  font-variant: small-caps;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.treasury-header button:hover,
+.treasury-item button:hover:not(:disabled) {
+  background-color: #233b6b;
+}
+
+.treasury-item button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.treasury-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.treasury-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  background-color: #fbf6e9;
+  border: 1px solid #b59e7a;
+}
+
+body.dark-mode .treasury-item {
+  background-color: #222d45;
+  border-color: #c59b27;
+}
+
+.treasury-item strong {
+  font-variant: small-caps;
+  color: #162647;
+}
+
+body.dark-mode .treasury-item strong {
+  color: #f5d77f;
+}
+
+.treasury-item p {
+  margin: 2px 0 0 0;
+  font-size: 0.82rem;
+  color: #4a3825;
+}
+
+body.dark-mode .treasury-item p {
+  color: #d6c7a9;
+}
+
+/* Unlockable Imperial Gold Regalia Theme */
+body.gold-theme .chat-container {
+  border: 2px solid #c59b27;
+  box-shadow: 0 0 18px rgba(197, 155, 39, 0.35);
+}
+
+body.gold-theme .chat-header,
+body.gold-theme .stats-bar {
+  background: linear-gradient(135deg, #3b2a09, #614712);
+  color: #f5d77f;
+  border-bottom: 2px solid #c59b27;
+}
+
+body.gold-theme .favour-bar-fill {
+  background: linear-gradient(90deg, #c59b27, #f5d77f);
+}
+
+body.gold-theme .user .message-bubble {
+  background-color: #5c4310;
+  color: #fcf7ea;
+  border: 1px solid #c59b27;
+}
+
 
 
 

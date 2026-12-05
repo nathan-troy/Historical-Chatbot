@@ -162,12 +162,14 @@ app.get('/api/suggestions', (req, res) => {
  */
 app.post('/api/chat', async (req, res) => {
   const {
-    message = '',
+    message: rawMessage ='',
     userName = 'Citizen',
     courtTitle = '',
     imperialFavour = 50,
     nortonDollars = 0
   } = req.body;
+
+  const message = String(rawMessage).slice(0, 300);
 
   const fullTitle = courtTitle ? `${courtTitle} ${userName}` : userName;
   let updatedFavour = imperialFavour;

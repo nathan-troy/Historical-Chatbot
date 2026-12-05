@@ -10,6 +10,8 @@ import parchmentBg from "./assets/parchment.svg";
 import Navbar from "./navbar.jsx";
 import HowToPlay from "./pages/How_to_play.jsx";
 import Settings from "./pages/Settings.jsx";
+import TreasuryShop from "./components/TreasuryShop.jsx";
+
 
 /**
  * Default accessibility, narration, and royal title preferences.
@@ -22,7 +24,9 @@ const DEFAULT_SETTINGS = {
   voiceVolume: 1,
   textScale: "normal",
   titleRank: "",
-  titleDomain: ""
+  titleDomain: "",
+  unlockedItems: [],
+  goldTheme: false
 };
 
 /** Creates an ISO timestamp for a new chat message. */
@@ -65,12 +69,14 @@ export default function App() {
   const [imperialFavour, setImperialFavour] = useState(50); // currently, i've just set it to 50 by default
   const [isServerOnline, setIsServerOnline] = useState(false);
   const [isBanished, setIsBanished] = useState(false);
+  const [isShopOpen, setIsShopOpen] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
   useEffect(() => {
     localStorage.setItem("norton_settings", JSON.stringify(settings));
     document.body.classList.toggle("dark-mode", settings.darkMode);
+    document.body.classList.toggle("gold-theme", Boolean(settings.goldTheme));
     document.documentElement.setAttribute("data-text-scale", settings.textScale);
   }, [settings]);
 
@@ -183,7 +189,7 @@ export default function App() {
     return "Displeased";
   };
 
-  /**
+    /**
    * Spends 30 Norton Dollars to lift banishment and restore Imperial Favour.
    */
   const handleBuyPardon = () => {
@@ -198,6 +204,47 @@ export default function App() {
       { id: Date.now(), sender: "bot", text: pardonText, timestamp: getTimestamp() }
     ]);
     speakReply(pardonText);
+  };
+
+  /**
+   * Processes a Royal Treasury purchase, deducting Norton Dollars and applying its reward.
+   * @param {import("./components/TreasuryShop.jsx").ShopItem} item Selected shop item.
+   */
+  const handlePurchase = (item) => {
+    if (nortonDollars < item.cost) return;
+    setNortonDollars((prev) => prev - item.cost);
+
+    let decree = `Your $${item.cost} tribute is recorded in the Royal Ledger!`;
+
+    if (item.id === "flattery") {
+      setImperialFavour((f) => Math.min(100, f + 20));
+      decree = "A most generous tribute! Your Imperial Favour rises by 20.";
+    } else if (item.id === "hound_treat") {
+      setImperialFavour((f) => Math.min(100, f + 15));
+      decree = "Bummer and Lazarus wag their tails in approval! Favour rises by 15.";
+    } else {
+      const nextUnlocked = [...new Set([...(settings.unlockedItems || []), item.id])];
+      updateSetting("unlockedItems", nextUnlocked);
+
+      if (item.id === "title_alcatraz") {
+        updateSetting("titleRank", "Grand Duke of Alcatraz");
+        updateSetting("titleDomain", "");
+        decree = "By Royal Decree, you are henceforth styled Grand Duke of Alcatraz!";
+      } else if (item.id === "title_admiral") {
+        updateSetting("titleRank", "Lord High Admiral of the Bay");
+        updateSetting("titleDomain", "");
+        decree = "By Royal Decree, you are named Lord High Admiral of the Bay!";
+      } else if (item.id === "gold_theme") {
+        updateSetting("goldTheme", true);
+        decree = "The Imperial Court is now adorned in Royal Gold Regalia!";
+      }
+    }
+
+    setMessages((prev) => [
+      ...prev,
+      { id: Date.now(), sender: "bot", text: decree, timestamp: getTimestamp() }
+    ]);
+    speakReply(decree);
   };
 
   /**
@@ -314,6 +361,7 @@ export default function App() {
     inputRef.current?.focus();
   };
 
+
   const statusText = !isServerOnline ? "Offline" : isBanished ? "Banished" : "In Court";
   const statusClass = !isServerOnline
     ? "status-offline"
@@ -345,10 +393,17 @@ export default function App() {
         </button>
       </header>
 
-      <div className="stats-bar">
+            <div className="stats-bar">
         {/* points display */}
         <div className="dollars-display">
-          <strong>Norton Dollars:</strong> ${nortonDollars}
+          <strong>Norton Dollars:</strong> ${nortonDollars}{" "}
+          <button
+            type="button"
+            className="treasury-toggle-btn"
+            onClick={() => setIsShopOpen((prev) => !prev)}
+          >
+            {isShopOpen ? "Hide Treasury" : "Treasury"}
+          </button>
         </div>
 
         <div className="favour-display">
@@ -365,6 +420,16 @@ export default function App() {
           </div>
         </div>
       </div>
+
+      {isShopOpen && (
+        <TreasuryShop
+          nortonDollars={nortonDollars}
+          onPurchase={handlePurchase}
+          unlockedItems={settings.unlockedItems || []}
+          onClose={() => setIsShopOpen(false)}
+        />
+      )}
+
 
       {!isNameSet ? (
         <form onSubmit={handleNameSubmit} className="name-bar">
@@ -488,6 +553,7 @@ export default function App() {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          maxLength={300}
           placeholder={
             isBanished
               ? "Banished! Pay $30 for a Pardon or click Reset..."

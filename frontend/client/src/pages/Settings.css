@@ -76,3 +76,24 @@
   background-color: #6b1d1d;
   color: #f5ebd6;
 }
+
+.setting-item input[type="checkbox"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Gold Regalia Theme on Settings Page */
+body.gold-theme .setting-item {
+  background-color: #fbf0cf;
+  border-color: #c59b27;
+}
+
+body.gold-theme .setting-item strong {
+  color: #5c3d06;
+}
+
+body.gold-theme .setting-item input[type="checkbox"] {
+  accent-color: #c59b27;
+}
+
+

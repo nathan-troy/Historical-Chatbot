@@ -9,12 +9,14 @@ import "./Settings.css";
  * @property {"normal" | "large" | "xlarge"} textScale
  * @property {string} titleRank
  * @property {string} titleDomain
+ * @property {string[]} [unlockedItems]
+ * @property {boolean} [goldTheme]
  */
 
 /**
  * @typedef {object} SettingsProps
  * @property {SettingsState} settings Current chat and display preferences.
- * @property {(key: "darkMode" | "voiceNarration" | "voiceVolume" | "textScale" | "titleRank" | "titleDomain", value: boolean | number | string) => void} updateSetting Updates one preference.
+ * @property {(key: keyof SettingsState, value: boolean | number | string | string[]) => void} updateSetting Updates one preference.
  * @property {{sender: string, text: string}[]} messages Conversation messages for transcript export.
  * @property {() => void} onClearChat Clears the conversation and resets its state.
  */
@@ -24,6 +26,11 @@ import "./Settings.css";
  * @param {SettingsProps} props
  */
 export default function Settings({ settings, updateSetting, messages, onClearChat }) {
+  const unlocked = settings.unlockedItems || [];
+  const hasGoldTheme = unlocked.includes("gold_theme");
+  const hasAlcatrazTitle = unlocked.includes("title_alcatraz");
+  const hasAdmiralTitle = unlocked.includes("title_admiral");
+
   /** Downloads the current conversation as a plain-text transcript. */
   const handleDownloadTranscript = () => {
     const text = messages
@@ -54,6 +61,21 @@ export default function Settings({ settings, updateSetting, messages, onClearCha
             type="checkbox"
             checked={settings.darkMode}
             onChange={(e) => updateSetting("darkMode", e.target.checked)}
+          />
+        </div>
+
+        <div className="setting-item">
+          <div>
+            <strong>
+              Imperial Gold Regalia {!hasGoldTheme && "(Locked — $50 in Treasury)"}
+            </strong>
+            <p>Gild the court interface in royal gold once unlocked in the Treasury.</p>
+          </div>
+          <input
+            type="checkbox"
+            checked={Boolean(settings.goldTheme)}
+            disabled={!hasGoldTheme}
+            onChange={(e) => updateSetting("goldTheme", e.target.checked)}
           />
         </div>
 
@@ -101,39 +123,47 @@ export default function Settings({ settings, updateSetting, messages, onClearCha
         </div>
 
         <div className="setting-item">
-  <div>
-    <strong>Imperial Title Builder</strong>
-    <p>
-      {settings.titleRank && settings.titleDomain
-        ? `Current: ${settings.titleRank} ${settings.titleDomain}`
-        : "Combine a rank and domain for His Majesty to address you by."}
-    </p>
-  </div>
-  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-    <select
-      value={settings.titleRank}
-      onChange={(e) => updateSetting("titleRank", e.target.value)}
-    >
-      <option value="">No Rank</option>
-      <option value="Protector">Protector</option>
-      <option value="Grand Inspector">Grand Inspector</option>
-      <option value="Chief Surveyor">Chief Surveyor</option>
-      <option value="Minister">Minister</option>
-    </select>
+          <div>
+            <strong>Imperial Title Builder</strong>
+            <p>
+              {settings.titleRank && settings.titleDomain
+                ? `Current: ${settings.titleRank} ${settings.titleDomain}`
+                : settings.titleRank
+                ? `Current: ${settings.titleRank}`
+                : "Combine a rank and domain for His Majesty to address you by."}
+            </p>
+          </div>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <select
+              value={settings.titleRank}
+              onChange={(e) => updateSetting("titleRank", e.target.value)}
+            >
+              <option value="">No Rank</option>
+              <option value="Protector">Protector</option>
+              <option value="Grand Inspector">Grand Inspector</option>
+              <option value="Chief Surveyor">Chief Surveyor</option>
+              <option value="Minister">Minister</option>
+              <option value="Grand Duke of Alcatraz" disabled={!hasAlcatrazTitle}>
+                Grand Duke of Alcatraz {hasAlcatrazTitle ? "" : "(Locked - $35)"}
+              </option>
+              <option value="Lord High Admiral of the Bay" disabled={!hasAdmiralTitle}>
+                Lord High Admiral of the Bay {hasAdmiralTitle ? "" : "(Locked - $45)"}
+              </option>
+            </select>
 
-    <select
-      value={settings.titleDomain}
-      onChange={(e) => updateSetting("titleDomain", e.target.value)}
-    >
-      <option value="">No Domain</option>
-      <option value="of the Bay Bridge">of the Bay Bridge</option>
-      <option value="of Commercial Street">of Commercial Street</option>
-      <option value="of the Imperial Treasury">of the Imperial Treasury</option>
-      <option value="of the Pacific Appeal">of the Pacific Appeal</option>
-      <option value="of the Cable Cars">of the Cable Cars</option>
-    </select>
-  </div>
-</div>
+            <select
+              value={settings.titleDomain}
+              onChange={(e) => updateSetting("titleDomain", e.target.value)}
+            >
+              <option value="">No Domain</option>
+              <option value="of the Bay Bridge">of the Bay Bridge</option>
+              <option value="of Commercial Street">of Commercial Street</option>
+              <option value="of the Imperial Treasury">of the Imperial Treasury</option>
+              <option value="of the Pacific Appeal">of the Pacific Appeal</option>
+              <option value="of the Cable Cars">of the Cable Cars</option>
+            </select>
+          </div>
+        </div>
 
         <div className="settings-actions">
           <button type="button" className="imperial-btn" onClick={handleDownloadTranscript}>

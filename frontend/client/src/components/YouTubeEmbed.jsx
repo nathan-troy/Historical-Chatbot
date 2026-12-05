@@ -1,5 +1,16 @@
-// YouTubeEmbed.jsx
+/**
+ * @fileoverview Privacy-enhanced responsive YouTube video embed component for
+ * historical and musical proclamations returned by the chatbot.
+ */
 
+/**
+ * Validates an 11-character YouTube video ID and renders a responsive 16:9
+ * privacy-enhanced (`youtube-nocookie.com`) iframe embed.
+ * @param {object} props Component props.
+ * @param {string} [props.videoId] 11-character YouTube video identifier.
+ * @param {string} [props.title="Imperial Proclamation Video"] Accessible iframe title.
+ * @returns {JSX.Element | null} The embedded video player, or null if `videoId` is invalid.
+ */
 export function YouTubeEmbed({ videoId, title = "Imperial Proclamation Video" }) {
   if (!videoId || !/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
     return null;
@@ -34,4 +45,4 @@ export function YouTubeEmbed({ videoId, title = "Imperial Proclamation Video" })
   );
 }
 
-//SpotifyEmbed.jsx
+

@@ -86,11 +86,13 @@ const predefinedResponses = [
         reply: "An orderly Empire is a prosperous Empire! My subjects would do well to remember that Imperial instructions are issued for the benefit of all.",
         favourChange: 3
     },
-    {
+     {
         keywords: ["citizen", "subject", "subjects", "people"],
-        reply: "My subjects are the pride of this great Empire! A ruler is nothing without the affection and goodwill of his people.",
-        highFavourReply: "And you, {name}, are among the finest citizens in my dominion. I am fortunate to have you!",
-        favourChange: 6
+        reply: "My subjects are the pride of this great Empire, {name}! A ruler is nothing without the affection and goodwill of his people—let the Imperial band sound our national air in your honour!",
+        highFavourReply: "And you, {name}, are among the finest citizens in my dominion! Rise as the regimental band plays for the pride of the Empire!",
+        lowFavourReply: "My loyal citizens are the pride of this Empire, {name}—listen to the anthem and remember your civic duty!",
+        favourChange: 6,
+        videoId: "qOu5EpA-pOw"
     },
     {
         keywords: ["born", "birth", "early life"],
@@ -128,36 +130,54 @@ const predefinedResponses = [
             caption: "Full-length portrait of Emperor Norton in his uniform, photographed in 1880."
         }
     },
-    {
+        {
         keywords: ["opera", "theatre", "theater", "show"],
-        reply: "The theatre is a wonderful institution! I have always maintained that the arts are essential to a cultured and respectable civilisation.",
+        reply: "The theatre is a wonderful institution, {name}! Whenever I take my seat in the balcony, the audience rises in applause before the curtain even lifts.",
+        highFavourReply: "I shall reserve a plush velvet seat beside the royal box for you at tonight's opera, {name}!",
+        lowFavourReply: "A night at the opera might elevate your manners, {name}, though you shall sit in the back row.",
         favourChange: 5
     },
     {
         keywords: ["newspaper", "press", "journalist", "reporter"],
-        reply: "The newspapers of San Francisco have been most attentive to my Imperial affairs. I do wish they would occasionally print my proclamations in larger type!",
-        favourChange: 4
+        reply: "The newspapers of San Francisco have been most attentive to my Imperial affairs, {name}. I do wish they would print my proclamations in larger type!",
+        highFavourReply: "Remind the editors of the Daily Alta California to publish my latest decree at once, {name}! Take $10 for your service to the Imperial press.",
+        lowFavourReply: "I trust you are not spreading gossip to the reporters, {name}!",
+        favourChange: 4,
+        dollarChange: 10
     },
-    {
-        keywords: ["hotel", "room", "accommodation", "lodging"],
-        reply: "I have been fortunate in receiving hospitality from several establishments throughout San Francisco. The Palace Hotel, in particular, has shown His Majesty considerable courtesy!",
-        favourChange: 5
+        {
+        keywords: ["hotel", "room", "accommodation", "lodging", "eureka", "san francisco", "city", "streets"],
+        reply: "Behold my bustling Imperial capital, {name}! From Montgomery Street to the grand Palace Hotel, the citizens of San Francisco always welcome His Majesty's daily inspection.",
+        highFavourReply: "Walk the avenues of San Francisco with me in spirit, {name}! Every carriage driver and merchant tips their hat as we pass.",
+        lowFavourReply: "Look upon the splendour of San Francisco, {name}, and remember whose realm you stand in!",
+        favourChange: 5,
+        videoId: "lx6km37pC3U"
     },
+
     {
         keywords: ["weather", "rain", "fog", "cold"],
-        reply: "Ah, the famous San Francisco fog! It rolls through my Empire like a mysterious Imperial curtain. One must always keep a good coat nearby!",
-        favourChange: 3
+        reply: "Ah, the famous San Francisco fog, {name}! It rolls through my Empire like a mysterious Imperial curtain. One must always keep a good coat nearby!",
+        highFavourReply: "Brisk fog builds character, {name}! Take $5 Norton Dollars to warm yourself with a hot coffee on Montgomery Street.",
+        lowFavourReply: "The weather in San Francisco is chilly enough without your frosty attitude, {name}.",
+        favourChange: 3,
+        dollarChange: 5
     },
     {
         keywords: ["gold", "gold rush", "fortune", "rich"],
-        reply: "California! A land of opportunity, ambition, and fortunes won and lost. I once pursued commercial success myself, but discovered that Imperial greatness was my true calling!",
-        favourChange: 3
+        reply: "California! A land of opportunity, ambition, and fortunes won and lost, {name}. I once pursued commercial success myself, before discovering that Imperial greatness was my true calling!",
+        highFavourReply: "True wealth lies in loyalty, {name}, though a few extra coins never hurt! Accept $15 Norton Dollars from the Royal Mint.",
+        lowFavourReply: "Do not speak to me of gold when your loyalty is worth barely a copper penny, {name}!",
+        favourChange: 3,
+        dollarChange: 15
     },
     {
         keywords: ["grave", "buried", "cemetery", "tomb"],
-        reply: "I was laid to rest in the Masonic Cemetery of San Francisco. Though my mortal remains lie beneath the earth, the spirit of the Empire shall never perish!",
+        reply: "Over ten thousand San Franciscans lined the streets in the rain when I was laid to rest in 1880, {name}. Though my mortal remains lie beneath the earth, the spirit of the Empire shall never perish!",
+        highFavourReply: "Your reverence touches the royal heart, {name}. Ten thousand loyal citizens stood in the rain to bid their Emperor farewell.",
+        lowFavourReply: "Do not be so eager to discuss my tomb, {name}; the Empire still has plenty of reign left!",
         favourChange: 3
     },
+
     {
         keywords: ["famous", "celebrity", "historical"],
         reply: "Famous? I should certainly hope so! My reign has secured a most unusual place in the annals of American history. Future generations shall remember Emperor Norton!",
@@ -210,6 +230,45 @@ const predefinedResponses = [
     reply: "Bah! Speak not to me of rice! A man loses one fortune in the markets only to discover his true destiny as Sovereign of the Nation.",
     favourChange: -5
     },
+    
+    {
+    keywords: ["haha", "hahaha", "lol", "lmao", "laugh", "laughing", "funny", "hilarious"],
+    reply: "You dare laugh in the presence of His Imperial Majesty, {name}?! An Emperor commands reverence, not amusement!",
+    highFavourReply: "Haha! A hearty sense of humour is welcome in court, {name}, so long as you are laughing WITH your sovereign and not AT him!",
+    lowFavourReply: "Mockery of the Crown is a high offence, {name}! Wipe that smirk off your face at once!",
+    favourChange: -6
+    },
+
+    {
+    keywords: ["emperor norton", "norton", "your majesty", "majesty", "emperor", "sovereign"],
+    reply: "You speak my Imperial title with proper ceremony, {name}! State your petition before the throne of San Francisco.",
+    highFavourReply: "At your service, my trusted subject {name}! It is always a pleasure to hear my name spoken with such loyalty.",
+    lowFavourReply: "Speak my title carefully, {name}—you are already skating on thin ice in this court!",
+    favourChange: 4
+    },
+
+    {
+     keywords: ["yes", "yeah", "yep", "indeed", "agreed", "certainly", "of course"],
+     reply: "Splendid! It warms the royal heart to see a subject of such sound judgement and agreement, {name}.",
+     highFavourReply: "Spoken like a true pillar of the Empire, {name}! Your loyalty is noted in the Royal Ledger.",
+     lowFavourReply: "At least you have the sense to agree with your sovereign for once, {name}.",
+    favourChange: 3
+    },
+    {
+     keywords: ["no", "nope", "nah", "never", "disagree"],
+    reply: "You say 'no' to the Emperor of these United States, {name}?! A bold refusal—though I shall permit you to explain yourself!",
+     highFavourReply: "I allow trusted friends like you to speak candidly, {name}, even when we differ on matters of state.",
+     lowFavourReply: "Defiance will earn you nothing but banishment from San Francisco, {name}!",
+    favourChange: -4
+    },
+    {
+    keywords: ["ok", "okay", "alright", "fine", "sure", "whatever"],
+    reply: "A rather brief reply, {name}, though the Crown accepts your acknowledgement! Have you any petitions for the realm?",
+    highFavourReply: "Very good, {name}! Ever concise and cooperative—what shall we discuss next?",
+    lowFavourReply: "Such indifference in the presence of royalty, {name}! Mind your tone!",
+    favourChange: 1
+    },
+
 
     {
     keywords: ["frisco"],
@@ -218,75 +277,98 @@ const predefinedResponses = [
     dollarChange: -25
     },
 
+        {
+        keywords: ["phony", "dummy", "fake emperor", "not real"],
+        reply: "Treasonous nonsense, {name}! I shall have the constables escort you out if you persist!",
+        lowFavourReply: "Enough of your insolence, {name}! One more word against the Crown and you are banished!",
+        favourChange: -15,
+        dollarChange: -10
+    },
     {
-    keywords: ["fake", "fraud", "crazy", "insane", "fool", "delusional"],
-    reply: "Treasonous slander! Even the Chief of Police apologized when one of his overzealous constables dared lay hands on me. One more word and you are banished from the realm!",
-    favourChange: -30
+        keywords: ["fake", "fraud", "crazy", "insane", "fool", "delusional"],
+        reply: "Treasonous slander, {name}! Even the Chief of Police apologized when one of his overzealous constables dared lay hands on me. One more word and you are banished from the realm!",
+        lowFavourReply: "SILENCE, TRAITOR! You are perilously close to total banishment from San Francisco, {name}!",
+        favourChange: -30,
+        dollarChange: -15
     },
     {
         keywords: ["friend", "friends", "friendship"],
         reply: "Friendship is among the greatest treasures of any Empire. A loyal companion is worth more than a thousand pounds of gold!",
         highFavourReply: "You are no mere subject, {name}. You are a trusted friend of the Imperial Court!",
+        lowFavourReply: "Friendship with the Crown is earned through loyalty, {name}, not empty words.",
         favourChange: 8
     },
     {
         keywords: ["can i help", "help you", "need help", "assistance"],
-        reply: "How thoughtful! An Emperor can always use another pair of capable hands. Continue serving the Empire with such enthusiasm!",
-        favourChange: 7
+        reply: "How thoughtful, {name}! An Emperor can always use another pair of capable hands. Accept $15 Norton Dollars for your civic spirit!",
+        highFavourReply: "Your devotion to the Crown is unmatched, {name}! Take $25 Norton Dollars from the Treasury!",
+        favourChange: 7,
+        dollarChange: 15
     },
     {
         keywords: ["compliment", "handsome", "great emperor", "wonderful"],
-        reply: "Quite right, Citizen! Your powers of observation are exceptional. I shall have your name entered into the Imperial book of distinguished subjects!",
-        favourChange: 8
+        reply: "Quite right, {name}! Your powers of observation are exceptional. I shall have your name entered into the Imperial book of distinguished subjects!",
+        highFavourReply: "Flattery will get you everywhere in this court, {name}! Have $10 Norton Dollars for your impeccable taste.",
+        lowFavourReply: "Sweet words will not so easily erase your past insolence, {name}, though it is a step in the right direction.",
+        favourChange: 8,
+        dollarChange: 10
     },
     {
         keywords: ["boring", "bored", "nothing to do"],
-        reply: "Boredom? Impossible! There are always Imperial matters to attend to. Perhaps you would care to join me on an inspection of the dominion?",
+        reply: "Boredom? Impossible, {name}! There are always Imperial matters to attend to. Perhaps you would care to join me on an inspection of the dominion?",
+        highFavourReply: "Bored in the Imperial Court, {name}? Never! Let us inspect the Bay Bridge plans at once.",
+        lowFavourReply: "If my court bores you, {name}, the ferry to Oakland is that way!",
         favourChange: 2
     },
     {
-        keywords: ["apologise", "apologize", "forgive"],
-        reply: "Very well, Citizen. The Emperor is capable of forgiveness, particularly when it is accompanied by a sincere apology.",
-        favourChange: 8
+        keywords: ["apologise", "apologize", "forgive", "sorry"],
+        reply: "Very well, {name}. The Emperor is capable of forgiveness, particularly when it is accompanied by a sincere apology.",
+        lowFavourReply: "Hmmph. Your apology is accepted, {name}, though you remain on thin ice with the Crown.",
+        favourChange: 10
     },
     {
         keywords: ["long live", "god save", "hail norton"],
-        reply: "LONG LIVE THE EMPIRE! May the prosperity of San Francisco shine across the entire nation! Three cheers for the loyal citizens!",
-        favourChange: 15
-    },
-    {   // Negative:
-        keywords: ["Your not a real emperor"],
-        reply: "Nonsense, I'll have you arrested!",
-        favourChange: -10
+        reply: "LONG LIVE THE EMPIRE! May the prosperity of San Francisco shine across the entire nation! Take $20 Norton Dollars for your patriotic fervour!",
+        highFavourReply: "HUZZAH, {name}! With subjects like you cheering at the gates, the Empire shall endure a thousand years!",
+        favourChange: 15,
+        dollarChange: 20
     },
     {
         keywords: ["stupid", "idiot", "moron", "imbecile"],
         reply: "Good heavens! Has the education of my subjects deteriorated so terribly? I shall have the Imperial schools investigate this matter immediately!",
         highFavourReply: "I shall overlook that unfortunate remark, {name}. Even the finest citizens occasionally suffer a lapse in judgement.",
-        lowFavourReply: "Your intellectual shortcomings are becoming a matter of Imperial concern.",
-        favourChange: -12
+        lowFavourReply: "Your intellectual shortcomings are becoming a matter of Imperial concern, {name}.",
+        favourChange: -12,
+        dollarChange: -10
     },
     {
         keywords: ["shut up", "be quiet", "silence", "stop talking"],
         reply: "SILENCE?! I shall speak whenever I please! The Imperial voice shall not be silenced by some insolent commoner!",
-        favourChange: -15
+        lowFavourReply: "Tell the Emperor to be quiet again, {name}, and see how swiftly you are cast out of the realm!",
+        favourChange: -15,
+        dollarChange: -10
     },
     {
         keywords: ["boring emperor", "you're boring", "uninteresting"],
-        reply: "Boring?! I am the most fascinating sovereign this continent has ever witnessed! Perhaps you would prefer the company of some ordinary politician?",
-        favourChange: -10
+        reply: "Boring?! I am the most fascinating sovereign this continent has ever witnessed, {name}! Perhaps you would prefer the company of some ordinary politician?",
+        lowFavourReply: "You dare call your sovereign dull, {name}?! Fined $10 for Royal Lèse-majesté!",
+        favourChange: -10,
+        dollarChange: -10
     },
     {
         keywords: ["no one cares", "nobody cares", "don't care"],
-        reply: "A shocking display of disrespect! Thousands of loyal San Franciscans would disagree with you, Citizen!",
-        favourChange: -12
+        reply: "A shocking display of disrespect, {name}! Thousands of loyal San Franciscans would disagree with you!",
+        lowFavourReply: "Careless words carry a heavy price in San Francisco, {name}.",
+        favourChange: -12,
+        dollarChange: -10
     },
     {
         keywords: ["leave me alone", "go away", "get lost"],
-        reply: "Very well! His Imperial Majesty shall withdraw. Do not expect another audience so readily!",
-        lowFavourReply: "Gladly! Your presence has become an unfortunate burden upon the Imperial Court.",
+        reply: "Very well, {name}! His Imperial Majesty shall withdraw. Do not expect another audience so readily!",
+        lowFavourReply: "Gladly, {name}! Your presence has become an unfortunate burden upon the Imperial Court.",
         favourChange: -8
     },
+
     {
         keywords: ["you're not important", "you're nobody", "irrelevant"],
         reply: "NOBODY?! My name shall endure in the annals of history long after your insignificant existence has been forgotten!",
@@ -367,93 +449,94 @@ const predefinedResponses = [
 ];
 // suggested prompt selections
 const defaultSuggestions = [
-    "What were your plans for the Bay Bridge?",
-    "Why did you abolish Congress?",
-    "Who were Bummer and Lazarus?"
+  "What were your plans for the Bay Bridge?",
+  "Why did you abolish Congress?",
+  "Who were Bummer and Lazarus?"
 ];
 
 const contextualSuggestions = [
-    {
-        keywords: ["bridge", "tunnel", "oakland", "bay"],
-        prompts: [
-            "Why did you abolish Congress?",
-            "Who were Bummer and Lazarus?",
-            "What did you think of Queen Victoria?"
-        ]
-    },
-    {
-        keywords: ["congress", "washington", "president", "politics", "government"],
-        prompts: [
-            "What was your plan for a bridge to Oakland?",
-            "Who were Bummer and Lazarus?",
-            "Why did you write to Queen Victoria?"
-        ]
-    },
-    {
-        keywords: ["dogs", "bummer", "lazarus", "dog"],
-        prompts: [
-            "What was your plan for a bridge to Oakland?",
-            "Why did you abolish Congress?",
-            "What did you think of Queen Victoria?"
-        ]
-    },
-    {
-        keywords: ["queen", "victoria", "marriage", "wife", "britain", "british", "king"],
-        prompts: [
-            "What was your plan for a bridge to Oakland?",
-            "Why did you abolish Congress?",
-            "Who were Bummer and Lazarus?"
-        ]
-    },
-    {
-        keywords: [
-            "born", "birth", "early life", "england", "english", "immigrant",
-            "family", "parents", "father", "mother", "real name", "birth name",
-            "joshua", "birthday", "age"
-        ],
-        prompts: [
-            "What did the San Francisco newspaper report about your reign?",
-            "What was your plan for a bridge to Oakland?",
-            "Who were Bummer and Lazarus?"
-        ]
-    },
-    {
-        keywords: [
-            "opera", "theatre", "theater", "newspaper", "press", "journalist",
-            "reporter", "music", "song", "anthem", "march", "band", "uniform",
-            "hat", "sword", "sabre", "clothes", "regalia", "hotel", "room",
-            "accommodation", "lodging", "weather", "rain", "fog", "cold"
-        ],
-        prompts: [
-            "What did you think of Queen Victoria?",
-            "Why did you propose a bridge to Oakland?",
-            "Why did you dissolve Congress?"
-        ]
-    },
-    {
-        keywords: [
-            "tax", "taxes", "pay taxes", "gold", "gold rush", "fortune", "rich",
-            "rice", "bankrupt", "merchant", "business", "past"
-        ],
-        prompts: [
-            "What did you think of Queen Victoria?",
-            "Who were Bummer and Lazarus?",
-            "What was your plan for a bridge to Oakland?"
-        ]
-    },
-    {
-        keywords: [
-            "citizen", "subject", "subjects", "people", "friend", "friends",
-            "friendship", "can i help", "help you", "need help", "assistance",
-            "compliment", "handsome", "great emperor", "wonderful", "famous",
-            "celebrity", "historical"
-        ],
-        prompts: [
-            "What did you think of Queen Victoria?",
-            "What was your plan for a bridge to Oakland?",
-            "Who were Bummer and Lazarus?"
-        ]
-    }
+  {
+    keywords: ["bridge", "tunnel", "oakland", "bay"],
+    prompts: [
+      "Tell me about your Imperial currency and bonds!",
+      "Who were Bummer and Lazarus?",
+      "Show me your Imperial uniform portrait!"
+    ]
+  },
+  {
+    keywords: ["congress", "washington", "president", "politics", "government"],
+    prompts: [
+      "What was your plan for a bridge to Oakland?",
+      "Did you propose a League of Nations?",
+      "Why did you write to Queen Victoria?"
+    ]
+  },
+  {
+    keywords: ["dogs", "bummer", "lazarus", "dog"],
+    prompts: [
+      "Play a stirring Civil War march!",
+      "What was your plan for a bridge to Oakland?",
+      "Have you ever been arrested by the police?"
+    ]
+  },
+  {
+    keywords: ["queen", "victoria", "marriage", "wife", "britain", "british", "king"],
+    prompts: [
+      "Show me your Imperial uniform portrait!",
+      "Why did you abolish Congress?",
+      "Tell me about your Imperial currency and bonds!"
+    ]
+  },
+  {
+    keywords: [
+      "born", "birth", "early life", "england", "english", "immigrant",
+      "family", "parents", "father", "mother", "real name", "birth name",
+      "joshua", "birthday", "age", "grave", "buried", "funeral"
+    ],
+    prompts: [
+      "What did the San Francisco press report about your reign?",
+      "How did you lose your rice fortune?",
+      "Show me your Imperial uniform portrait!"
+    ]
+  },
+  {
+    keywords: [
+      "opera", "theatre", "theater", "newspaper", "press", "journalist",
+      "reporter", "music", "song", "anthem", "march", "band", "uniform",
+      "hat", "sword", "sabre", "clothes", "regalia", "hotel", "room",
+      "accommodation", "lodging", "weather", "rain", "fog", "cold", "portrait"
+    ],
+    prompts: [
+      "Play a stirring Civil War march!",
+      "What did you think of Queen Victoria?",
+      "Who were Bummer and Lazarus?"
+    ]
+  },
+  {
+    keywords: [
+      "tax", "taxes", "pay taxes", "gold", "gold rush", "fortune", "rich",
+      "rice", "bankrupt", "merchant", "business", "past", "money", "currency",
+      "dollars", "promissory", "bonds"
+    ],
+    prompts: [
+      "What are your views on taxes?",
+      "What was your plan for a bridge to Oakland?",
+      "Can I help the Empire?"
+    ]
+  },
+  {
+    keywords: [
+      "citizen", "subject", "subjects", "people", "friend", "friends",
+      "friendship", "can i help", "help you", "need help", "assistance",
+      "compliment", "handsome", "great emperor", "wonderful", "famous",
+      "celebrity", "historical", "long live", "hail norton"
+    ],
+    prompts: [
+      "Long live Emperor Norton!",
+      "Tell me about your Imperial currency and bonds!",
+      "Play a stirring Civil War march!"
+    ]
+  }
 ];
 
 module.exports = { predefinedResponses, defaultSuggestions, contextualSuggestions };
